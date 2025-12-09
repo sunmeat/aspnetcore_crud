@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html> <!-- майстер-сторінка -->
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASP.NET MVC Application</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                @Html.ActionLink("Список студентів", "Index", "Student", null, new { @class = "navbar-brand" })
+            </div>
+        </div>
+    </div>
+
+    <div class="container body-content">
+        @RenderBody() <!-- саме тут буде виведено вміст тої чи іншої конкретної сторінки !!! -->
+        <hr />
+        <footer>
+            <p>&copy; by Sunmeat. All rights and lefts reserved. @DateTime.Now - ASP.NET Core MVC is mogmaxxing while others copeskipping</p>
+        </footer>
+    </div> 
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+  
+</body>
+</html>
+ <!--
+    @await RenderSectionAsync("Scripts", required: false)
+      
+    підключення скриптів, які можуть бути потрібні на окремих сторінках (у нас це Create та Edit.cshtml)
+    перший параметр - назва секції, яку ми хочемо підключити (якщо робити свої секції, то називаємо їх доавільно, але унікально, щоб не було конфліктів)
+    другий параметр вказує, чи обов'язково повинна бути така секція на сторінці
+    https://learn.microsoft.com/ru-ru/dotnet/api/microsoft.aspnetcore.mvc.razor.razorpage.rendersectionasync?view=aspnetcore-9.0
+    конкретно:
+    коли рендериться сторінка (наприклад, Edit.cshtml), Razor шукає у цьому вью @section Scripts {
+    якщо такий блок є - його вміст вставляється точно в те місце, де стоїть RenderSectionAsync("Scripts", ...).
+    якщо блоку немає - нічого не вставляється (бо required: false).
+    якщо поставити required: true і на сторінці не буде @section Scripts, то під час виконання буде виняток
+    InvalidOperationException: The section 'Scripts' has been defined as required but was not rendered. -->
